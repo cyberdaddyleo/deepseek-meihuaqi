@@ -207,7 +207,7 @@ export function mountManager(
         visual = themePreviewMarkup(p.palette, p.name);
         if(p.wallpaper) visual=`<div class="cb-wallpaper-preview ${p.id==='geek'?'cb-geek-preview':''}">${image(p.wallpaper,p.name)}${visual}${p.id==='geek'?geekPreviewMarkup():''}</div>`;
       } else if (tab === "splash") {
-        visual = `<div class="cb-art scene-${escape(p.scene)}" ${p.background ? `style="background:${escape(p.background)}"` : ""}><div class="scene-orbs"><i></i><i></i><i></i></div>${image(p.mediaType==='video'?p.preview:p.asset, p.name, "scene-art")}</div>`;
+        visual = `<div class="cb-art ${p.mediaType === "video" ? "cb-video-art " : ""}scene-${escape(p.scene)}" ${p.background ? `style="background:${escape(p.background)}"` : ""}><div class="scene-orbs"><i></i><i></i><i></i></div>${image(p.mediaType==='video'?p.preview:p.asset, p.name, "scene-art")}</div>`;
       } else
         visual = `<div class="cb-art cb-pet-art">${p.sprite?`<div class="cb-sprite-preview">${image(p.asset,p.name)}</div>`:image(p.asset, p.name)}</div>`;
       return `<article class="cb-card ${selected ? "is-selected" : ""}" data-preset="${escape(p.id)}">${visual}<div class="cb-card-content"><div class="cb-card-title"><h4>${escape(p.name)}</h4>${selected ? '<span class="cb-check">✓</span>' : ""}</div><p>${escape(p.caption || (p.custom ? "我的预设 · 本机保存" : ""))}</p><div class="cb-card-actions">${tab === "splash" ? `<button data-preview="${escape(p.id)}" class="cb-secondary">${c.preview}</button>` : ""}<button data-apply="${escape(p.id)}" aria-label="应用${escape(p.name)}" ${busy ? "disabled" : ""} class="${selected ? "cb-selected" : "cb-primary"}">${selected ? c.selected : c.apply}</button></div>

@@ -345,9 +345,9 @@ try {
   const stalled = await fixture('stalled');
   await firstVisibleFrame(stalled);
   await stalled.locator('video').evaluate(v => v.pause());
-  const stalledTrace = await cleaned(stalled, 16500);
+  const stalledTrace = await cleaned(stalled, 11000);
   assert.equal(stalledTrace.endedAt, null, 'the paused movie never produces a false natural completion');
-  assert.ok(stalledTrace.removed - stalledTrace.firstVisibleFrame >= 13500 && stalledTrace.removed - stalledTrace.firstVisibleFrame < 16500, 'a stuck decoder has a finite watchdog with ample headroom for the original movie');
+  assert.ok(stalledTrace.removed - stalledTrace.firstVisibleFrame >= 7500 && stalledTrace.removed - stalledTrace.firstVisibleFrame < 11000, 'a stuck decoder exits after bounded missing progress rather than waiting for the full movie duration');
   assert.equal(await stalled.locator('[data-dsh-boot-spinner]').count(), 1);
   console.log('video startup stalled playback watchdog preserves real loading PASS', JSON.stringify(stalledTrace)); await stalled.close();
 

@@ -1,6 +1,6 @@
 {
   "name": "@cyberdaddy/harness-dressup",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "赛博老爸的 Harness 换装器 — 本地主题、启动动画与独立桌宠",
   "private": true,
   "type": "module",

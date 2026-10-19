@@ -2,6 +2,10 @@ import { readFileSync, lstatSync } from 'node:fs';
 import { join } from 'node:path';
 
 const media = new Map([
+  ['rhine-startup', { path: 'assets/rhine-startup.mp4', type: 'video/mp4' }],
+  ['rhine-poster', { path: 'assets/rhine-poster.png', type: 'image/png' }],
+  ['550c-startup', { path: 'assets/550c-startup.mp4', type: 'video/mp4' }],
+  ['550c-poster', { path: 'assets/550c-poster.png', type: 'image/png' }],
   ['geek-startup', { path: 'assets/geek-startup.mp4', type: 'video/mp4' }],
   ['geek-wallpaper', { path: 'assets/geek-wallpaper.png', type: 'image/png' }],
   ['cyberdad-logo', { path: 'assets/cyberdad-logo.png', type: 'image/png' }],

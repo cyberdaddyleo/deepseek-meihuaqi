@@ -33,14 +33,13 @@ export function mountVideoStartup(preset, assetURL, fallbackData) {
   footer.append(actions); layer.append(decor, footer);
   document.head.append(style); document.body.append(layer);
 
-  // Shipped movies are about seven seconds; imported clips may be up to two
-  // minutes / 50 MiB. Give local loading headroom, then detect missing playback
-  // progress independently of duration so a stalled long clip cannot trap users.
+  // Both shipped and imported movies finish at their real duration. Keep local
+  // loading and stalled playback bounded independently of movie length.
   const customVideo = preset.custom === true;
   const MEDIA_GRACE_MS = customVideo ? 30000 : 2200;
-  const FALLBACK_VISIBLE_MS = 4500, STALL_MS = 8000;
-  let maxVisibleMs = customVideo ? 160000 : 15000;
-  let closed = false, ready = false, video, frameRequest, timer, cleanupTimer, movieURL;
+  const FALLBACK_VISIBLE_MS = 4500, STALL_MS = 8000, HIDDEN_ABANDON_MS = 190000;
+  let maxVisibleMs = MEDIA_GRACE_MS + STALL_MS;
+  let closed = false, ready = false, video, frameRequest, timer, cleanupTimer, movieURL, abandonTimer;
   const mediaRequest = new AbortController();
   let failedMedia = motion.matches, hasFrame = false;
   let soundBlocked = false, playAttempt = 0;
@@ -131,9 +130,16 @@ export function mountVideoStartup(preset, assetURL, fallbackData) {
   }
   function visibility() {
     clock();
+    watchAbandonment();
     if (document.visibilityState === 'visible') play();
     else video?.pause();
     update();
+  }
+  function watchAbandonment() {
+    clearTimeout(abandonTimer);
+    // Only a continuously hidden window is abandoned. A wall-clock deadline
+    // must never truncate a visible long movie or accumulate across short hides.
+    if (document.visibilityState !== 'visible') abandonTimer = setTimeout(leave, HIDDEN_ABANDON_MS);
   }
   function update() {
     if (closed) return;
@@ -144,10 +150,10 @@ export function mountVideoStartup(preset, assetURL, fallbackData) {
     // Readiness remains internal; the original BootPage shows real loading or
     // errors after completion/skip. No decorative status text covers the movie.
     layer.dataset.ready = String(ready);
-    if (customVideo && hasFrame && video && video.currentTime > lastMediaTime + .01) {
+    if (hasFrame && video && video.currentTime > lastMediaTime + .01) {
       lastMediaTime = video.currentTime; lastProgressMs = visibleMs;
     }
-    if (customVideo && hasFrame && !failedMedia && visibleMs - lastProgressMs >= STALL_MS) { mediaFailed(); return; }
+    if (hasFrame && !failedMedia && visibleMs - lastProgressMs >= STALL_MS) { mediaFailed(); return; }
     const deadline = failedMedia ? FALLBACK_VISIBLE_MS : maxVisibleMs;
     if (visibleMs >= deadline || (ready && failedMedia)) { finish(hasFrame && !failedMedia); return; }
     // A missing/stalled movie must not hold a ready work interface indefinitely.
@@ -156,7 +162,7 @@ export function mountVideoStartup(preset, assetURL, fallbackData) {
     if (document.visibilityState !== 'visible') return;
     const waits = [deadline - visibleMs];
     if (!hasFrame && !failedMedia) waits.push(MEDIA_GRACE_MS - visibleMs);
-    if (customVideo && hasFrame && !failedMedia) waits.push(500);
+    if (hasFrame && !failedMedia) waits.push(500);
     timer = setTimeout(update, Math.max(1, Math.min(...waits)));
   }
   skip.onclick = leave;
@@ -171,7 +177,7 @@ export function mountVideoStartup(preset, assetURL, fallbackData) {
   window.addEventListener('pagehide', leave, { once: true });
   observer.observe(document.documentElement, {childList:true,subtree:true});
   // A never-shown/abandoned window must not retain decoding or observers forever.
-  const abandonTimer = setTimeout(leave, customVideo ? 190000 : 30000);
+  watchAbandonment();
   if (!failedMedia) {
     video = document.createElement('video'); video.className = 'cyber-boot-video';
     video.muted = false; video.defaultMuted = false; video.volume = 1;
@@ -182,10 +188,9 @@ export function mountVideoStartup(preset, assetURL, fallbackData) {
     video.onerror = mediaFailed;
     // A new media element starts at zero. Do not seek or speed up the original.
     video.onloadedmetadata = () => {
-      if (customVideo) {
-        if (!Number.isFinite(video.duration) || video.duration <= 0 || video.duration > 120.25) { mediaFailed(); return; }
-        maxVisibleMs = MEDIA_GRACE_MS + Math.ceil(video.duration * 1000) + STALL_MS;
-      }
+      if (!Number.isFinite(video.duration) || video.duration <= 0 || (customVideo && video.duration > 120.25)) { mediaFailed(); return; }
+      clock();
+      maxVisibleMs = visibleMs + Math.ceil(video.duration * 1000) + STALL_MS;
       play();
     };
     video.onseeked = play;

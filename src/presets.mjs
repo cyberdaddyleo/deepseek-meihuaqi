@@ -76,6 +76,14 @@ export const themes = [
 ];
 export const splashes = [
   {
+    id: "rhine", name: "莱茵风格", caption: "极简白色终端，开启新的探索。",
+    preview: "assets/rhine-poster.png", asset: "assets/rhine-startup.mp4", scene: "rhine", mediaType: "video", videoFit: "contain",
+  },
+  {
+    id: "550c", name: "550C", caption: "琥珀色终端，进入系统启动序列。",
+    preview: "assets/550c-poster.png", asset: "assets/550c-startup.mp4", scene: "550c", mediaType: "video", videoFit: "contain",
+  },
+  {
     id: "geek", name: "极客 · 系统唤醒", caption: "一束科技蓝光，开启专注时刻。",
     preview: "assets/geek-wallpaper.png", asset: "assets/geek-startup.mp4", scene: "geek", mediaType: "video", videoFit: "contain",
   },

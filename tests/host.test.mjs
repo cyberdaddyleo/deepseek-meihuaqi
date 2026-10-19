@@ -5,7 +5,8 @@ import {join,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {root} from '../scripts/paths.mjs';
-import {defaults} from '../src/presets.mjs';
+import {defaults, splashes} from '../src/presets.mjs';
+import {builtinAssetId} from '../src/catalog.mjs';
 async function fixture(petEnabled=false){
  const dir=mkdtempSync(join(tmpdir(),'native-addon-'));
  const files=['plugin/host.mjs','plugin/builtin-media.mjs','desktop/settings.mjs','desktop/custom-presets.mjs','scripts/paths.mjs','scripts/pet-process.mjs','src/presets.mjs','src/pet-size.mjs','src/catalog.mjs','src/settings-model.mjs','src/media-limits.mjs'];
@@ -84,4 +85,32 @@ test('larger video upload allowance does not loosen limits for settings and imag
   const result=await call(endpoint,payload);assert.equal(result.ok,false);assert.match(result.error.message,/5 MiB/);
  }
  assert.equal((await call('get')).value.theme,'whalegirl');
+});
+
+
+test('Rhine and 550C are complete built-in presets served locally with independently persisted choices',async()=>{
+ const {call,routes,dir}=await fixture();
+ const before=(await call('get')).value;
+ const route=routes.get('/api/cyberdaddy/builtin');
+ mkdirSync(join(dir,'assets'));
+ for(const [id,name] of [['rhine','莱茵风格'],['550c','550C']]){
+  const preset=splashes.find(p=>p.id===id);
+  assert.equal(preset.name,name);assert.equal(preset.mediaType,'video');assert.equal(preset.videoFit,'contain');
+  for(const path of [preset.asset,preset.preview]){
+   copyFileSync(join(root,path),join(dir,path));
+   const key=builtinAssetId(path),original=readFileSync(join(root,path));
+   assert.ok(key);assert.equal(builtinAssetId('../'+path),null);
+   const request=(method='GET',headers={})=>new Request('http://local/api/cyberdaddy/builtin?id='+key,{method,headers});
+   const response=await route.fetch(request());assert.equal(response.status,200);
+   assert.equal(response.headers.get('content-type'),path.endsWith('.mp4')?'video/mp4':'image/png');
+   assert.deepEqual(Buffer.from(await response.arrayBuffer()),original);
+   const head=await route.fetch(request('HEAD'));assert.equal(Number(head.headers.get('content-length')),original.length);assert.equal(await head.text(),'');
+   const range=await route.fetch(request('GET',{Range:'bytes=0-31'}));assert.equal(range.status,206);assert.deepEqual(Buffer.from(await range.arrayBuffer()),original.subarray(0,32));
+  }
+  const changed=await call('update',{splash:id});assert.equal(changed.ok,true);
+  const saved=(await call('get')).value;
+  assert.equal(saved.splash,id);assert.equal(saved.theme,before.theme);assert.deepEqual(saved.pet,before.pet);
+  assert.equal(JSON.parse(readFileSync(join(dir,'.local/appearance.json'),'utf8')).splash,id);
+ }
+ assert.equal(defaults.splash,'whalegirl');
 });
