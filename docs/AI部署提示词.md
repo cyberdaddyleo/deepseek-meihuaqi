@@ -6,14 +6,14 @@
 请在我的电脑上实际安装并启动“赛博老爸的 Harness 换装器”原生插件，不能只输出方案。
 
 项目仓库：https://github.com/cyberdaddyleo/deepseek-meihuaqi
-项目版本：v1.1.1，包含莱茵风格与 550C 启动预设及内置长视频完整播放修复。核对 package.json 与 src/presets.mjs，确认拉取版本及全部素材，不把旧版本当作本版部署。
-唯一已验证的组合：macOS Apple Silicon + 官方 DeepSeek Harness 0.2.0-rc.2。
+项目版本：v1.1.2，修复 Harness 0.2.1-rc.2 升级后美化入口消失，适配新版官方安装工具路径；保留莱茵风格、550C 等全部预装内容及内置长视频完整播放。核对 package.json 与 src/presets.mjs，确认拉取版本及全部素材，不把旧版本当作本版部署。
+当前源码精确兼容名单：macOS Apple Silicon + 官方 DeepSeek Harness 0.2.0-rc.2 或 0.2.1-rc.2。0.2.1-rc.2 的本机包接口、官方兼容检查、重新链接安装与 76 项单元测试已完成；原生交互必须按下文在我的电脑实际检查，不把单元测试或历史记录当作全功能实机验收。此次兼容修复自 v1.1.2 提供，旧 v1.1.1 原包仍有旧限制。请核对实际拉取版本及代码。
 
 请按以下顺序执行：
 
-1. 先检查系统与 CPU 架构、可用磁盘空间、网络、git，以及官方 Harness 的安装位置和版本。阅读仓库 README.md、docs/接入说明.md、docs/验证报告.md。不要虚构更兼容的 Harness 版本，不要绕过 doctor 或安装器的版本检查，不要修改、替换或重新签名官方 .app。Windows、Linux、Intel Mac 或其他 Harness 版本均未实测；遇到这些情况说明限制，不要报告安装成功。
+1. 先检查系统与 CPU 架构、可用磁盘空间、网络、git，以及官方 Harness 的安装位置和版本。阅读仓库 README.md、docs/接入说明.md、docs/验证报告.md。不要虚构更兼容的 Harness 版本，不要绕过 doctor 或安装器的版本检查，不要修改、替换或重新签名官方 .app。Windows、Linux、Intel Mac 及上述精确名单外的 Harness 版本均未实测；遇到这些情况说明限制，不要报告安装成功。
 
-2. 若未安装 Harness，从 https://github.com/deepseek-ai/deepseek-harness 的官方来源核对并安装 0.2.0-rc.2，先打开一次完成初始化。需要登录时由我操作。若官方来源无法取得固定版本，说明阻碍，不自动改装其他版本。若我的现有版本不同，不擅自降级或覆盖应用与数据。应用不在默认位置时，为后续命令设置 HARNESS_APP 指向真实 .app 路径。
+2. 若未安装 Harness，从 https://github.com/deepseek-ai/deepseek-harness 的官方来源核对并安装兼容名单内的 0.2.0-rc.2 或 0.2.1-rc.2，先打开一次完成初始化。需要登录时由我操作。已有 0.2.1-rc.2 不需要降级。确认美化器实际源码的主题包 peer 声明包含精确两个版本、doctor 接受对应版本；若拉取的仍是旧版限制，说明尚未取得修复，不擅自扩大约束、授予兼容豁免或伪报成功。若官方来源无法取得名单内版本，说明阻碍，不自动改装其他版本。若我的现有版本在名单外，不擅自降级或覆盖应用与数据。应用不在默认位置时，为后续命令设置 HARNESS_APP 指向真实 .app 路径。
 
 3. 选一个长期保留的目录，检查是否已有同名仓库，不覆盖我的文件。首次安装执行：
    git clone https://github.com/cyberdaddyleo/deepseek-meihuaqi.git deepseek-meihuaqi
@@ -51,4 +51,6 @@
 ./run.sh uninstall
 ```
 
-更新已有安装时，保存工作、等待任务结束并 Cmd+Q 退出 Harness；旧桌宠从自身菜单彻底退出，不只是隐藏。v1.1.0 将原自定义素材库格式 1 自动迁移为格式 2，保留有效旧预设；旧版程序会拒读新格式并保留文件，不要手改版本号来降级，也不要让旧进程继续操作新素材库。进入原目录执行 `git pull --ff-only`、`./run.sh setup`、`./run.sh start`，目录不变无需重复安装。有本地改动或冲突时先处理，不要强制重置。新版本打开后可重开桌宠，保留原尺寸与位置。
+更新已有安装时，保存工作、等待任务结束并 Cmd+Q 退出 Harness；旧桌宠从自身菜单彻底退出，不只是隐藏。v1.1.0 将原自定义素材库格式 1 自动迁移为格式 2，保留有效旧预设；旧版程序会拒读新格式并保留文件，不要手改版本号来降级，也不要让旧进程继续操作新素材库。进入原目录执行 `git pull --ff-only`、`./run.sh setup`、`./run.sh install`、`./run.sh start`，本次通过官方安装器刷新链接与兼容声明。保留原项目目录与 `.local/`，不要删除已有设置和导入素材。有本地改动或冲突时先处理，不要强制重置。新版本打开后可重开桌宠，保留原尺寸与位置。
+
+若更新 Harness 后入口消失但项目链接仍在，先检查主题包 peer 是否仍只允许 `0.2.0-rc.2`。保存工作、等待任务结束、Cmd+Q 退出后，按上面的更新步骤取得 v1.1.2，并执行 `./run.sh setup`、`./run.sh install`、`./run.sh start`。新版安装器应使用官方 `runtime/primary-runtime/dependencies/pnpm/bin/pnpm.mjs`，并回退兼容旧版路径；不要手改签名应用。此流程保留已有美化偏好和自定义素材。
