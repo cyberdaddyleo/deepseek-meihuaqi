@@ -24,7 +24,7 @@ export const geekCss = `
 html[data-cyber-theme="geek"] [data-slot="root"] > div:has(> [data-shell-overlay]) {
   background: #050c12 url("/api/cyberdaddy/builtin?id=geek-wallpaper") right center / cover no-repeat;
 }
-html[data-cyber-theme="geek"] [data-slot="root"] > div > div:has(> [data-slot="main"]),
+html[data-cyber-theme="geek"] [data-slot="root"] > div > div:has([data-slot="main"]),
 html[data-cyber-theme="geek"] [data-slot="main"] [data-phase]:has(> [data-conversation-content]) {
   background: transparent;
 }

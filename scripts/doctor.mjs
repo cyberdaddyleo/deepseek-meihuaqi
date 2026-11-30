@@ -1,6 +1,6 @@
 import {spawnSync} from 'node:child_process';
 import {existsSync} from 'node:fs';
-export const supported=['0.2.0-rc.2','0.2.1-rc.2'];
+export const supported=['0.2.0-rc.2','0.2.1-rc.2','0.2.2-rc.5'];
 export function doctor() {
  if(process.platform!=='darwin')throw new Error('目前仅验证 macOS 原生程序接入。');
  if(Number(process.versions.node.split('.')[0])<24)throw new Error('需要 Node.js 24+。');

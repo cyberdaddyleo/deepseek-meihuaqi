@@ -18,7 +18,7 @@ export const whalegirlCss = `
 html[data-cyber-theme="whalegirl"] [data-slot="root"] > div:has(> [data-shell-overlay]) {
   background: #08121f url("/api/cyberdaddy/builtin?id=whalegirl-wallpaper") right center / cover no-repeat;
 }
-html[data-cyber-theme="whalegirl"] [data-slot="root"] > div > div:has(> [data-slot="main"]),
+html[data-cyber-theme="whalegirl"] [data-slot="root"] > div > div:has([data-slot="main"]),
 html[data-cyber-theme="whalegirl"] [data-slot="main"] [data-phase]:has(> [data-conversation-content]) {
   background: transparent;
 }

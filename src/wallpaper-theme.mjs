@@ -23,7 +23,7 @@ export const cyberdadCss = `
 html[data-cyber-theme="cyberdad"] [data-slot="root"] > div:has(> [data-shell-overlay]) {
   background: #071321 url("/api/cyberdaddy/builtin?id=cyberdad-wallpaper") right center / cover no-repeat;
 }
-html[data-cyber-theme="cyberdad"] [data-slot="root"] > div > div:has(> [data-slot="main"]),
+html[data-cyber-theme="cyberdad"] [data-slot="root"] > div > div:has([data-slot="main"]),
 html[data-cyber-theme="cyberdad"] [data-slot="main"] [data-phase]:has(> [data-conversation-content]) {
   background: transparent;
 }
