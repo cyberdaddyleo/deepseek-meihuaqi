@@ -29,6 +29,66 @@ export function mountManager(
     pendingDelete = null;
   const headerRegion = document.createElement("div");
   const contentRegion = document.createElement("div");
+  const autoSupported = !petOnly && typeof api.autoStatus === "function" && typeof api.setAutoEnabled === "function";
+  const autoRegion = document.createElement("section");
+  autoRegion.className = "cb-auto";
+  autoRegion.hidden = !autoSupported;
+  autoRegion.setAttribute("aria-label", "更新后自动检查");
+  autoRegion.innerHTML = '<div class="cb-auto-heading"><span>更新后自动检查</span><button type="button" role="switch" aria-label="更新后自动检查" aria-checked="false" disabled><span aria-hidden="true"></span></button><span class="cb-auto-status" role="status"></span></div><p class="cb-auto-detail"></p><p class="cb-auto-error" role="alert" hidden></p>';
+  const autoToggle = autoRegion.querySelector("button");
+  const autoLabels = { ready: "已就绪", checking: "检查中", waiting: "等待退出", blocked: "待适配", error: "检查失败", disabled: "已关闭" };
+  let autoState = null, autoBusy = false, autoError = "", autoGeneration = 0, autoReadPending = false, autoPoll;
+  function acceptAuto(value) {
+    if (!value || typeof value.enabled !== "boolean" || !Object.hasOwn(autoLabels, value.status)) throw new Error("自动检查状态无效，请稍后重试。");
+    autoState = value;
+  }
+  function renderAuto() {
+    if (!alive || !autoSupported) return;
+    autoToggle.disabled = autoBusy || !autoState;
+    autoToggle.setAttribute("aria-checked", String(autoState?.enabled ?? false));
+    autoRegion.dataset.status = autoState?.status || "checking";
+    autoRegion.querySelector(".cb-auto-status").textContent = autoBusy ? "正在保存…" : autoState ? autoLabels[autoState.status] : autoError ? "读取失败" : "读取中…";
+    const checked = autoState?.checkedAt ? new Date(autoState.checkedAt) : null;
+    const time = checked && Number.isFinite(checked.getTime()) ? `最近检查 ${checked.toLocaleTimeString("zh-CN", { hour12: false })}` : "";
+    autoRegion.querySelector(".cb-auto-detail").textContent = autoState ? [autoState.version ? `Harness ${autoState.version}` : "", autoState.message, time].filter(Boolean).join(" · ") : "正在读取本机检查状态。";
+    const error = autoRegion.querySelector(".cb-auto-error");
+    error.textContent = autoError;
+    error.hidden = !autoError;
+  }
+  async function refreshAuto() {
+    if (!alive || !autoSupported || autoBusy || autoReadPending) return;
+    const generation = autoGeneration;
+    autoReadPending = true;
+    try {
+      const value = await api.autoStatus();
+      if (!alive || generation !== autoGeneration || autoBusy) return;
+      acceptAuto(value);
+      autoError = "";
+    } catch (error) {
+      if (alive && generation === autoGeneration && !autoBusy) autoError = error.message || "读取自动检查状态失败。";
+    } finally {
+      autoReadPending = false;
+      renderAuto();
+    }
+  }
+  autoToggle.onclick = async () => {
+    if (!alive || autoBusy || !autoState) return;
+    // A status request started before this mutation must never undo its result.
+    autoGeneration++;
+    autoBusy = true;
+    autoError = "";
+    renderAuto();
+    try {
+      const value = await api.setAutoEnabled(!autoState.enabled);
+      if (!alive) return;
+      acceptAuto(value);
+    } catch (error) {
+      if (alive) autoError = error.message || "保存自动检查设置失败。";
+    } finally {
+      autoBusy = false;
+      renderAuto();
+    }
+  };
   const petSizing = document.createElement("div");
   petSizing.className = "cb-pet-size";
   petSizing.setAttribute("role", "group");
@@ -182,7 +242,7 @@ export function mountManager(
     root.className = "cb-toolbox";
     // Keep the size controls mounted: replacing a range during its own save or
     // a background poll cancels native dragging and keyboard focus.
-    if (headerRegion.parentNode !== root) root.replaceChildren(headerRegion, petSizing, contentRegion);
+    if (headerRegion.parentNode !== root) root.replaceChildren(headerRegion, petSizing, contentRegion, ...(autoSupported ? [autoRegion] : []));
     petSizing.hidden = tab !== "pet";
     syncSizeControls();
     headerRegion.innerHTML = `<header class="cb-header"><div class="cb-brand">${image("assets/cyberdad-logo.png", "赛博老爸品牌标识")}<div><span>CYBER DAD / LOCAL STUDIO</span><p>${c.title}</p></div></div><span class="cb-save" role="status">${escape(message || c.saved)}</span><h2>${c.headline}</h2><p class="cb-subtitle">${c.subtitle}</p></header>
@@ -299,6 +359,14 @@ export function mountManager(
     state = value;
     render();
   });
+  if (autoSupported) {
+    renderAuto();
+    void refreshAuto();
+    // Only this small region changes; drafts, presets and keyboard focus stay put.
+    autoPoll = setInterval(() => {
+      if (document.visibilityState === "visible") void refreshAuto();
+    }, 15000);
+  }
   api
     .get()
     .then((value) => {
@@ -306,11 +374,13 @@ export function mountManager(
       render();
     })
     .catch((error) => {
+      if (!alive) return;
       root.textContent = error.message;
     });
   return () => {
     alive = false;
     clearTimeout(sizeTimer);
+    clearInterval(autoPoll);
     off();
     [...overlays].forEach(close => close());
     root.replaceChildren();

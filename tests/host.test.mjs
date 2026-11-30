@@ -9,7 +9,7 @@ import {defaults, splashes} from '../src/presets.mjs';
 import {builtinAssetId} from '../src/catalog.mjs';
 async function fixture(petEnabled=false){
  const dir=mkdtempSync(join(tmpdir(),'native-addon-'));
- const files=['plugin/host.mjs','plugin/builtin-media.mjs','desktop/settings.mjs','desktop/custom-presets.mjs','scripts/paths.mjs','scripts/pet-process.mjs','src/presets.mjs','src/pet-size.mjs','src/catalog.mjs','src/settings-model.mjs','src/media-limits.mjs'];
+ const files=['plugin/host.mjs','plugin/builtin-media.mjs','desktop/settings.mjs','desktop/custom-presets.mjs','scripts/paths.mjs','scripts/pet-process.mjs','scripts/auto-reload.mjs','scripts/auto-status.mjs','scripts/compatibility.mjs','scripts/auto-service.mjs','src/presets.mjs','src/pet-size.mjs','src/catalog.mjs','src/settings-model.mjs','src/media-limits.mjs'];
  for(const file of files){if(!existsSync(join(root,file)))continue;const target=join(dir,file);mkdirSync(dirname(target),{recursive:true});copyFileSync(join(root,file),target);}
  mkdirSync(join(dir,'node_modules'));symlinkSync(join(root,'node_modules/proper-lockfile'),join(dir,'node_modules/proper-lockfile'));
  writeFileSync(join(dir,'package.json'),'{}');mkdirSync(join(dir,'.local'));writeFileSync(join(dir,'.local/appearance.json'),JSON.stringify({version:1,enabled:true,pet:{enabled:petEnabled}}));
@@ -113,4 +113,10 @@ test('Rhine and 550C are complete built-in presets served locally with independe
   assert.equal(JSON.parse(readFileSync(join(dir,'.local/appearance.json'),'utf8')).splash,id);
  }
  assert.equal(defaults.splash,'whalegirl');
+});
+
+test('automatic-check status is separate from appearance and exposes no local paths',async()=>{
+ const {call,dir}=await fixture();const before=readFileSync(join(dir,'.local/appearance.json'),'utf8');
+ const status=await call('auto-status');assert.equal(status.ok,true);assert.equal(status.value.enabled,false);
+ assert.equal(JSON.stringify(status).includes(dir),false);assert.equal(readFileSync(join(dir,'.local/appearance.json'),'utf8'),before);
 });

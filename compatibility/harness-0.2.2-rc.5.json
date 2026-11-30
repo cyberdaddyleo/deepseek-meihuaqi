@@ -1,0 +1,526 @@
+{
+  "schema": 1,
+  "version": "0.2.2-rc.5",
+  "capturedAt": "2026-11-30T06:57:05.454Z",
+  "platform": "darwin-arm64",
+  "note": "Captured once from the locally verified official DeepSeek Harness 0.2.2-rc.5. This is an allowlisted integration-code fingerprint, not universal compatibility proof. Do not regenerate it merely to trust a new release.",
+  "files": {
+    "cordis-plugin-include/lib/index.js": "067dbc75da6d18e243b9ec72ce1d12a36c1a03663f48e58eee85036ee8568594",
+    "cordis-plugin-include/src/index.ts": "43ddf01220a45fbbe8c0fd64d5d4944fe42dedcd0862127d6ede1d6086b9d053",
+    "cordis-plugin-include/src/journal.ts": "219b874ab6a7045fb5065fdbd114fe307eae89e68ab5a59d25aff9b53710187d",
+    "cordis-plugin-include/src/patch.ts": "38281b6365faaca6d99027716644d58ee85cba133e1fe2c36afc017cf011ae57",
+    "cordis-plugin-loader/lib/index.js": "4f0a93a1ef5bb09bd6e1c64b30df11be25efd46c316b9505c5ddf308974367a6",
+    "cordis-plugin-loader/src/config/diff.ts": "6025a6b9798a0a16af017bb7d8d6394bbe345685b2ace56b15975add5843edb3",
+    "cordis-plugin-loader/src/config/entry.ts": "650e4e1f3015bcca63c5a3474310f87a418add6249d9939d173a2b79f2ee7d9b",
+    "cordis-plugin-loader/src/config/group.ts": "9f63daea792e38a106c841e2ca062ded8fb67177665e8dcee821992b2071c017",
+    "cordis-plugin-loader/src/config/isolate.ts": "70c7f8050a4fdc65031e956c5dae0a751d793ebdb51e5c955312666603c977a3",
+    "cordis-plugin-loader/src/config/tree.ts": "dd856ead27ac9b81e88dd51b13753f138d7951cc6d6bf3e5cfcbe206281aa503",
+    "cordis-plugin-loader/src/config/utils.ts": "d85b8ac1693af4667e9c0395cd1d6b15ec28387073a81f0d00bd38d909a05f8e",
+    "cordis-plugin-loader/src/index.ts": "e2d04b34ef703e08d2e40f0ba41daa31ff564343cfeb018f102133fc62317050",
+    "cordis-plugin-loader/src/internal.ts": "35a50d597fed58656a11e3c5294fdf99524ed8c106739b4fab522a288eefa877",
+    "cordis-plugin-loader/src/resolve.ts": "416336cfdc468ad504c6b7df64d32975a94e18914eca5d5e01dc9682207754d6",
+    "dsh-app-boot/lib/index.js": "a8d2138bb274bd982079df14a615f6c0d5d7589c9faeae81973128a72293b6de",
+    "dsh-app-boot/lib/worker/profile-resolution-bootstrap.js": "4ccdf0cb1177a6fc9442f0392fbba88ea1b80b6738f3cae80d34be8d5b521b7d",
+    "dsh-app-boot/src/bundle-platform.ts": "d42fb3fa4ae424be9af87aca015b65b7119dcb2c860e167e67035c9cf2dc0846",
+    "dsh-app-boot/src/compatibility-preflight.ts": "3c2ef3bc4a6201400df85669bc9d97a44bd2ac36f71e47c8dedf1704cb83fa27",
+    "dsh-app-boot/src/config-schema/collect.ts": "64197ab7122e43a66e0b6565cda84b924a7a11473b6f45a6189ab66c44f87a48",
+    "dsh-app-boot/src/config-schema/document.ts": "9507b66d6e93ecc79d79597e442d09c385312faf492dfd5c1aa7e19942e30395",
+    "dsh-app-boot/src/config-schema/index.ts": "ca3d6bd3d9a0de71d212c3b4372500eea9e3f8bd892b9884af7d88fcaf6ba76b",
+    "dsh-app-boot/src/config-schema/native.ts": "74c76cc02dbee5be5bd7f0029e2187728a7c52091392dab0e9156f822609166b",
+    "dsh-app-boot/src/config-schema/pattern.ts": "fb94255cfde7c316d058c43a1ea4ed9e88437af05796caf5e40d1373cd7d43dd",
+    "dsh-app-boot/src/config-schema/projector.ts": "6958a20b5bce6f730899aef263e594825f127f091c41606c267ed41857d44bba",
+    "dsh-app-boot/src/config-schema/types.ts": "94965fdcf9d6e5724cf0f4fe672ceeeced58b886a99059d29c8ee0871a97ec77",
+    "dsh-app-boot/src/index.ts": "5c421f2880870f3ce0cfa637814941715b6eb5cb7d3fab081e9daaffb4b47c9f",
+    "dsh-app-boot/src/package-meta.ts": "2b09e3ce0ec793971c53176eded347b735ee41be2ddfdcbfd3492f945fd68e2a",
+    "dsh-app-boot/src/plugin-compatibility.ts": "3aaddccc788734dbcea920f078ae7f8209f57b3330e8431d2f4a5936cf65558f",
+    "dsh-app-boot/src/profile-compatibility.ts": "e1b2ae8907cd3220f622c49e94819f09d3e24fd8734a95b6d1efc1fa6d088162",
+    "dsh-app-boot/src/profile-context.ts": "67b749c28496e903d00fb843b772703b6b9bb2b5faf8b8838d8d982ebd7e89b1",
+    "dsh-app-boot/src/profile-plugins.ts": "ad589b959d2693474782cf87f5a340d3363833e066e2318a3e0b6150d63b230f",
+    "dsh-app-boot/src/profile-resolution/legacy-links.ts": "781031f1480e0115a616f12e93401f139d34248185ddd97bf7f0292ec4d0c440",
+    "dsh-app-boot/src/profile-resolution/resolver.ts": "0914b65b5eb239940327c01dfe1547a61b47a87915d27f94b8b2b64602e78b55",
+    "dsh-app-boot/src/profile-resolution/service.ts": "83bb464e19ed9ad798b8c837d22fddb57c86d4b87b6771e0a58a162e91efab39",
+    "dsh-app-boot/src/profile-resolution/worker-bootstrap.ts": "969511ddb52d67857c03e8ace0a692753dd84e6c0e2e76b1d00159eb1f8947fc",
+    "dsh-app-boot/src/profile-sanitize.ts": "751d3093896d5e0cdf91b6507a42b73b6ba1169e37924a2538e597bdc2d4b425",
+    "dsh-app-boot/src/profile.ts": "a7ad9cc9ae18bbdf6f01255c0ab29f6edcd4385cb2a7421ddeed29c47160a530",
+    "dsh-app-boot/src/startup-diagnostics.ts": "b6ffe483a66bf4633597f1c7b443784b36dcc5b80d3baa9f01d46e9ca3d7033e",
+    "dsh-client-connection/lib/client.browser.js": "5f6107953fa764c80b6c06aa161be318ffa0b71e565ac81536fc4267d5d62412",
+    "dsh-client-connection/lib/client.node.js": "62c25782fbdf395d17107933fc4ff18338b0896513740c5fd8305ed5c90bb039",
+    "dsh-client-connection/lib/index.js": "0ebcca7583e082716f79b0b55bc1749d48269cc8db2989b043b321b57abd3684",
+    "dsh-client-connection/src/api-path.ts": "8d420a69c9e80584818433e3d909f09e9be13bc9a9d6a5be3bb02c427c328934",
+    "dsh-client-connection/src/api-request-trust.ts": "879a4f497ad41355771303a5956851da04661be24b08435fe7bf13d42e1e3b9b",
+    "dsh-client-connection/src/browser-auth.ts": "f1ebdb9fa8706414852420393d9f34b2d604a128928a2f5852d4832ce38b45f7",
+    "dsh-client-connection/src/client/api.ts": "54aa86f493b80693b2a6ce89bfc5df6105386717bb5307866d11320345c8a747",
+    "dsh-client-connection/src/client/connection.ts": "efe3168500645825630af073428bf88f21e7b92e15d73d12fb849ba4e480bd41",
+    "dsh-client-connection/src/client/index.ts": "b508d7ab09e83685336d1e9d3649f4c9cf77ca7825835069201b04a66e60c31d",
+    "dsh-client-connection/src/client/random-uuid.ts": "c037b0e0224ca27a70682fd86d06e3527e6f45acf467b0b70a56e1d8c3000f7c",
+    "dsh-client-connection/src/client/rpc.ts": "8a55426351dfc3b4150b6fdd60daf20735824cbb90b4b806321ec442c639e460",
+    "dsh-client-connection/src/client/socket.ts": "f9ef8a0ec2cc0b0ca5b85b90dcc7615d16e5722d3799cbba35c9228208828d61",
+    "dsh-client-connection/src/connect-protocol.ts": "ebae51ec20464a50fdd5a840bda57e5660fa3f2ffbc027a93f3e96ea39f784cc",
+    "dsh-client-connection/src/http-bridge.ts": "182a668579ec5701489f54449bb4b0e63e80b77f90edc147b993b1acba4bae86",
+    "dsh-client-connection/src/index.ts": "33a14e80298e0a0bc7bafef515d853d13584cd2433844b3dc2a89d4980d315e1",
+    "dsh-client-connection/src/loopback-hostname.ts": "4c21ef048250d543659c29a4876e820e90bdeb452f424dfbdbc19f3b500efa62",
+    "dsh-client-connection/src/peer.ts": "ceba1eda231ee9554a3620607360165479078cce994f74e13df83a53a92e6cc3",
+    "dsh-client-connection/src/recovery-config.ts": "677ba43668fc82c7e9da4c7e79389aae9d594055f49a5073349edd38ee111d6e",
+    "dsh-client-connection/src/rpc-host.ts": "55cd4aaf34103aba890146a8168ec88ba45c0373e55367a74d4f547ed579bcf7",
+    "dsh-client-connection/src/rpc-schema.ts": "4224e854bb62b0c195c5a401683322fdc69cadf2a0cf27abd3fb7690ee35ffb2",
+    "dsh-client-connection/src/rpc.ts": "74ba5632fea441a4c76de677ddeb840de51a775b42514c0908a3ef207339d94b",
+    "dsh-client-ui-conversation/lib/client.js": "2692fd6b020b73de6338aed66a1581dd3acadd60012027be3da194a4daa382ca",
+    "dsh-client-ui-conversation/lib/index.js": "cf4164ca735f63a53bd3b69242fbcff732477c6386502a4b092b9e65854b65e8",
+    "dsh-client-ui-conversation/src/client/apply.ts": "e7e605c7b5a1ea5383236397ac39d3d2cf4f5214028b7bde35a711cdf50f6540",
+    "dsh-client-ui-conversation/src/client/context-occupancy.ts": "00f785594ab5a5fa75e10d0f9ddad781d49d0d550b8ecac12604010e275a80a8",
+    "dsh-client-ui-conversation/src/client/contract/composer-blocks.ts": "911770f822c495d3210c595d45ae4b42551aaaa51ff22bb95b060cd1da7cb454",
+    "dsh-client-ui-conversation/src/client/contract/composer-submission.ts": "cc3ae5eee623e727e889f1baefc8924bde385e602be1d762f95a768f51091510",
+    "dsh-client-ui-conversation/src/client/contract/context-producer.ts": "7975b6c3af776872a6ff064913262cdc4208a1f85429c64fe67939ae0a24718a",
+    "dsh-client-ui-conversation/src/client/contract/conversation.ts": "a1f0f369969c082cc92a5ce782515bd50be58aade701f3a25600bd84e8e22cf7",
+    "dsh-client-ui-conversation/src/client/contract/draft-editor.ts": "287c0296b1ee24731db7cd21724c80cf89fc24d8dfa8ff378a9a60cd720a1384",
+    "dsh-client-ui-conversation/src/client/contract/groups.ts": "c83233b50cc09277042548daedff7c1a355de70a4b81895089a43811bc09f4c9",
+    "dsh-client-ui-conversation/src/client/contract/input.ts": "bba2872bb53a356886abbedf4e8e9fb95ac4a9851f398e6ad0c2a7d82d9bd58b",
+    "dsh-client-ui-conversation/src/client/contract/records.ts": "de889e87adce7d61d7efed32be549d30d4ab229a2c53e87a3699aa031b2485b9",
+    "dsh-client-ui-conversation/src/client/contract/request-inspection.ts": "19a6966882a4cb89cead53f2cd3df4e816e1dd9f758d5d305d9f5a705929cc3c",
+    "dsh-client-ui-conversation/src/client/contract/slots.ts": "6f193dc25809173d1047ac2ca7c4abff7a49f355c17467234addf2bd1ea55da4",
+    "dsh-client-ui-conversation/src/client/contract/snapshot.ts": "0c2abe05175c503093ae1e4c94ff85acf3f613df913bf68a0611fbc9e525abb7",
+    "dsh-client-ui-conversation/src/client/contract/system-prompt.ts": "bcc10aa1bcc748deb847b9e264d0f5ed92d80f97b98c071826b01fe10e6c03e3",
+    "dsh-client-ui-conversation/src/client/contract/text-interaction.ts": "5915a046694883e9e18734d9387ebce8de1e82b9f016d9c03fd8b0f31f363f19",
+    "dsh-client-ui-conversation/src/client/contract/user-text.ts": "5cef97f2bf605974741a85200ed8e5f89a0cba96f6b99b94eda4f95479872d0f",
+    "dsh-client-ui-conversation/src/client/contract/views.ts": "2c66b6c4e875e433bcea172864070bfa9d0a0249e2e90d7d8634319ebd3c6938",
+    "dsh-client-ui-conversation/src/client/conversation/assembler.ts": "b549b9f4c5f6bad6a719dc0ddb7a03c13174d8caf582a0488f44c2baa85b3f03",
+    "dsh-client-ui-conversation/src/client/conversation/assembly.ts": "1f9e61c8c8c1cc1bbfbdc9f273c9074efea1321c6f2a4d1821b227e0ea0b0040",
+    "dsh-client-ui-conversation/src/client/conversation/definition-registry.ts": "af83ece4e166278c5238b30bd19906f8abd1e813c44eb8fe7403be90fe7fa561",
+    "dsh-client-ui-conversation/src/client/conversation/event-registry.ts": "b0b489b1f6d1c4c1e3d06d094703c7f26540aa4b695523985b9e2dc0149a05a8",
+    "dsh-client-ui-conversation/src/client/conversation/group-registry.ts": "73ebf9982d84f589458c9ce60ff51e67d916f9331334f768d6f93edb5fd3b390",
+    "dsh-client-ui-conversation/src/client/conversation/group-store.ts": "5fcccc47703f466d90a7b1b4e2aa0f8a2cefa783e481673176c47f11c6e73104",
+    "dsh-client-ui-conversation/src/client/conversation/historical-images.ts": "215ac4ec4365115d3d8ee9454190b4c5dac54567764e5464c60b291432058caa",
+    "dsh-client-ui-conversation/src/client/conversation/interaction-registry.ts": "bde84868703b33c18b6e20944125844e8825a34e46a37715f84c743facd8d62d",
+    "dsh-client-ui-conversation/src/client/conversation/location-index.ts": "cac8f87d70a67aa9ffcfa39fed3ee042c26286e593fe912c5af51a95e176e3da",
+    "dsh-client-ui-conversation/src/client/conversation/user-text-document.ts": "077ecc73a9b6ab8fab3be8467073dcb619788ad70fd9401b45493cf2de51f287",
+    "dsh-client-ui-conversation/src/client/conversation/user-text-registry.ts": "eaf5bb8454f102ee03883ab60cc409f4da60d4a6dee02ad3c23fb2d6468a64f8",
+    "dsh-client-ui-conversation/src/client/conversation/view-registry.ts": "b65588acd518aa81cf6d96967f160600631257cbd10f87322b5ca1b7cee1d291",
+    "dsh-client-ui-conversation/src/client/draft.ts": "1bac06e426106152c2f5f1bc475a72795f5dbed44742064fd5d419868e6f576c",
+    "dsh-client-ui-conversation/src/client/image-labels.ts": "62d977bd9002cd1ceeb21678f13378569d3ef3989d8637646db90e4ae83e7110",
+    "dsh-client-ui-conversation/src/client/index.ts": "766644325efa1300dd5f391430f5b0651366c72f8b71db31f3419c28ac1fdaf4",
+    "dsh-client-ui-conversation/src/client/input/blocks.ts": "270ed3eea51aa4e73932e905d2cfabe94d85e8e4f1d0870f3ae7cc08b917126c",
+    "dsh-client-ui-conversation/src/client/input/decorations.ts": "33561c5c051b347592067fdb1c9116f485f160aaf1bc753f33e013d8d0a2d4db",
+    "dsh-client-ui-conversation/src/client/input/editor/chip-node.tsx": "db1396ab22a7ab37132f472b2b4ebfa029fb131cb3e9dc23fb0737f0e5a6d9fe",
+    "dsh-client-ui-conversation/src/client/input/editor/command-chip-node.tsx": "59d6e4c2ccdcb16729701ae40ed71b505057b599cbc4d73747078ab2ce771d93",
+    "dsh-client-ui-conversation/src/client/input/editor/command-chip-selection.ts": "07489aef381a0971582149fafbcb63e8b8753e0268ffde30e2a926427c0475e2",
+    "dsh-client-ui-conversation/src/client/input/editor/CommandChip.tsx": "64e412b0f5c171bf9fdc71c83913ae83ecf344d629082f3d8443cb871ffbd267",
+    "dsh-client-ui-conversation/src/client/input/editor/composer-editor.module.css": "b298a49f5cb440efc6d54525c23135d584056d0ab76a9d2569481f12e289cc14",
+    "dsh-client-ui-conversation/src/client/input/editor/ComposerContentEditable.tsx": "1a2a70d24d48b04e13057c40b3cec916c5f3a81c71b8c5a6006b83861b972cd8",
+    "dsh-client-ui-conversation/src/client/input/editor/DecoratorPortals.tsx": "eff2df39693b18afeb7df6af47c440841b05304178255ea28f1e8359f4230b7f",
+    "dsh-client-ui-conversation/src/client/input/editor/DraftEditor.tsx": "6496905b4bfd8a3809f69b44fa99305df22eccdeb553f5691a7483a1b5eac1f8",
+    "dsh-client-ui-conversation/src/client/input/editor/keymap.ts": "6c6e1a14e5bee8ecea0e1cbeda759eed522aadba1d8d9ce87ce4c8462f021fab",
+    "dsh-client-ui-conversation/src/client/input/editor/projection.ts": "cde75a11bf22854810224b23c7089a725d5302ef894d3b5057cfdee998c66682",
+    "dsh-client-ui-conversation/src/client/input/editor/QuoteNode.tsx": "e44b600ddfd27b5754e8bda3a19d747be523c5ed13c8ab50279619ab25b83450",
+    "dsh-client-ui-conversation/src/client/input/editor/reference-activation.ts": "409b30d2c34080552c415853408f0cd5b789ec1be6d5e7c916246fbcafff0480",
+    "dsh-client-ui-conversation/src/client/input/editor/ReferenceChip.module.css": "8b1d1c03119183b0ff52ee18c956ed482293d699967944597a9c50d193102932",
+    "dsh-client-ui-conversation/src/client/input/editor/ReferenceChip.tsx": "1241cce54ba4312d9544825d583aa838822af3c6170a94b2d0215e8e58a166ac",
+    "dsh-client-ui-conversation/src/client/input/editor/runtime.ts": "d1090790d7001424a20f8bb371301595d68c48a2093b42c20f6c5de2d9a8ab1c",
+    "dsh-client-ui-conversation/src/client/input/editor/span-map.ts": "b738bbd5d09857e1be6ca9273db3e94ff2d320605df3b662f04c9007c91dd7e7",
+    "dsh-client-ui-conversation/src/client/input/editor/text-ref.ts": "1d224fd9112b5e62f597abcf7040f59fa242a064bad765495f7cae2b0447af4f",
+    "dsh-client-ui-conversation/src/client/input/editor/view-binding.ts": "52dae59403ac46beb94e02169b3c435d5db214ba5bfa6e0d5a40164f08cb7820",
+    "dsh-client-ui-conversation/src/client/input/facade.ts": "35d04426a4ac222b890ff0926acd3742df88e7862e90ba3a7ebb55c4a4791266",
+    "dsh-client-ui-conversation/src/client/input/file-intake.ts": "f815ef96adf73993786a8be823cb3efb869b35592fa38c3ad33e8f8a8e54cfeb",
+    "dsh-client-ui-conversation/src/client/input/hub.ts": "126547511612b45d796bd72f84d3ad923612f9dd6e24738d337a31fd49c16417",
+    "dsh-client-ui-conversation/src/client/input/machine.ts": "3ffcbbd565a2e9dee058c7f7689eb99aa032a95c0be7593b1d411afdc841f472",
+    "dsh-client-ui-conversation/src/client/input/prompt.ts": "fa7db06b455dfd9d8f944380e948cdb52c411940772768b13eec860275f8cafb",
+    "dsh-client-ui-conversation/src/client/input/submission-analytics.ts": "6fb40c98da6ae53b78c30b406d1e922a81a1c79bdd522b79765b0eaf39e1bd3a",
+    "dsh-client-ui-conversation/src/client/input/submission-policy.ts": "fd64ed49cf98558345033d75d17de97048d9bc947d17f85963890221583164bd",
+    "dsh-client-ui-conversation/src/client/locales.ts": "0ebd75379bb275be2a213d6ff7e335d0d5dcc0af6f172dea7794349581d92b31",
+    "dsh-client-ui-conversation/src/client/queue/QueueDock.module.css": "966209e8469f7552e14f2e4a02e63eeff42843c810954778ac486cb02d9e4ac8",
+    "dsh-client-ui-conversation/src/client/queue/QueueDock.tsx": "cad2bf1e58d07408f425f276e4eec69a48b4e92bfd4b33cc9711d37079fa6506",
+    "dsh-client-ui-conversation/src/client/service.ts": "e11135745dff9c76935acf2736307d9c7272eb8592db01819720ced69705f371",
+    "dsh-client-ui-conversation/src/client/settings/EnterBehaviorRow.module.css": "fa7aa642af662f938e4495bc35652c81771842c456f0aabb31ea1f9e9b984012",
+    "dsh-client-ui-conversation/src/client/settings/EnterBehaviorRow.tsx": "c4feff11ad20f14d3c534fe7da2ca6b7a680b66dd3dc6f7e5036df7391282321",
+    "dsh-client-ui-conversation/src/client/skeleton/ContextMeter.module.css": "032d1298722f82379e9a9c923ff3dfda78e29270e41de06b5c07efefede184dd",
+    "dsh-client-ui-conversation/src/client/skeleton/ContextMeter.tsx": "05910a5c8c6cf93af50485f328977d1031771fcdd5923ad9da2d16d9423153bd",
+    "dsh-client-ui-conversation/src/client/skeleton/control-row-layout.ts": "4d8e50b98ed790259f0c33e44fcc3406676369544a2fe75f1efb44401a4b87ed",
+    "dsh-client-ui-conversation/src/client/skeleton/ConversationContent.tsx": "7186bfddd4247173db76f407526f63bd206e383a8b257ab9e3347be2de57e93e",
+    "dsh-client-ui-conversation/src/client/skeleton/ConversationHeader.tsx": "ef253335f6964a30aab9654a07e33540e9f35a51e19a84cf1caa67cc36df04de",
+    "dsh-client-ui-conversation/src/client/skeleton/ConversationMainPanel.tsx": "d3af01d2d999d36c224bb124bad6b27f0371bd0932979237a51b00b19d9d9d05",
+    "dsh-client-ui-conversation/src/client/skeleton/ConversationPanel.tsx": "d7b63905cb18887648b5cbb1d09d85cae6ec97a0a9e70299602363c56f325b29",
+    "dsh-client-ui-conversation/src/client/skeleton/ConversationRoot.module.css": "61b52c8daf686e98e379cb4f671ccee063ebace923cdbc15e88b6304078377e2",
+    "dsh-client-ui-conversation/src/client/skeleton/ConversationRoot.tsx": "e423e43755ae1d23e0be314410bc71bdeafae5010a261f511527b486b5b8c3fa",
+    "dsh-client-ui-conversation/src/client/skeleton/ConversationSession.tsx": "e777539c2c4f8602c66f2e8d006984d23e57d76e2da03cedb0dcd414cc8b1b17",
+    "dsh-client-ui-conversation/src/client/skeleton/ConversationWidthControls.tsx": "b9ff87700b86826da6a1702b681b8dcac636b7ca43f1d3a7942bb6d4ad724fd5",
+    "dsh-client-ui-conversation/src/client/skeleton/DefaultConversationViews.tsx": "c4d76f4860134df110df58963778669a37ebbc1a4f42b1acf165b20304db2e01",
+    "dsh-client-ui-conversation/src/client/skeleton/EmptyHero.tsx": "d632a3d6b90bbbe91c663da86791103e137baeec13100d8281aab3aa76742fc0",
+    "dsh-client-ui-conversation/src/client/skeleton/HeroShell.module.css": "9135bc0f982858c67158f977f205c23382ccc0bfd10e15bce0aca1247002107e",
+    "dsh-client-ui-conversation/src/client/skeleton/InputBar.module.css": "31528d1dfe9d4dc7b214f9b2bfcff82cb1b51f77dd1516f58fe4cce247ebe360",
+    "dsh-client-ui-conversation/src/client/skeleton/InputBar.tsx": "6832d81a8c45e515a41a0ef481b70441f433f26d1e858ac2647ab5dd8adb52a7",
+    "dsh-client-ui-conversation/src/client/skeleton/safari.ts": "6fa60fb7d6050218d95d5a9944021aaa52d4803ce290cae9f886e01bb6440c61",
+    "dsh-client-ui-conversation/src/client/skeleton/TodoPanel.module.css": "4177256462b4cde12c43eabc6433216bf2747cefcf911a93b4d1f1a2568011cc",
+    "dsh-client-ui-conversation/src/client/skeleton/TodoPanel.tsx": "8be70f4479c1984ca7e58ea089d0121b42855bb8dc5f16b05b2e643c4bbe3d55",
+    "dsh-client-ui-conversation/src/client/stop-sequence.ts": "6f6805d1ca29a93f0cd12c4da7eda161ee41b479b89af480818e593ed8d46fe0",
+    "dsh-client-ui-conversation/src/client/stop-shortcut.ts": "0317b2d29713d3deb13dd3f85e6710b7b07016d699644f593e28eebbb36915cd",
+    "dsh-client-ui-conversation/src/client/stores.ts": "054db5dbf668a3525bb808b2b868d24182a8e57489733ce977ff2e1c896dd164",
+    "dsh-client-ui-conversation/src/client/user-text/session-reference-rule.ts": "fc566e885f5091a3d806ace634e049cecc93a4995431779316ae516023e601c6",
+    "dsh-client-ui-conversation/src/client/user-text/UserText.module.css": "9a0cdddce121ba41dc75fa24d1901986e63b843e3bc1a29f8158a7479f806b6d",
+    "dsh-client-ui-conversation/src/client/user-text/UserText.tsx": "0b7418c13ded731848b383fd8be7bd85592f93c993e821bdce30f00aeacaf76b",
+    "dsh-client-ui-conversation/src/client/user-text/whitespace-rules.ts": "fcd92f1b18a5a4d6958f063c88bde28e44156cdf3506e592ef4954127bb0f981",
+    "dsh-client-ui-conversation/src/client/view-pins.ts": "7efc6c760a78c6a3db58d7c3191ba9bff84c66ad5bb02c54b5b49230ef8237f1",
+    "dsh-client-ui-conversation/src/client/view-selection.ts": "8eaea9005aa22686355898bdbd5ace2ce6d406010cc6df2bf185cf38f8161668",
+    "dsh-client-ui-conversation/src/index.ts": "18e5ee11f05bfd33a9fd820fd41b6df64a9f223fdee2a2b364e996c37ceb0f75",
+    "dsh-client-ui-conversation/src/submission-settings.ts": "d3975f454930090642bf9a64c641587138ae6e09d3db1121ce63ab4c8e8b8a29",
+    "dsh-client-ui-layout/lib/client.js": "2752120f6fef37f385ad62dbe5e4775f4030a338f67b91a0ce2abab3e0938085",
+    "dsh-client-ui-layout/lib/index.js": "c62669c2bcf72075724aa3d4c90bb6064f8b5952322c7950640cc8ca95389859",
+    "dsh-client-ui-layout/src/client/AppFrame.module.css": "abbba2fca7220a02edf39702a06840379523d653cb78950f935bc46eb72bab4f",
+    "dsh-client-ui-layout/src/client/AppFrame.tsx": "e36de99599c4072f58366621eb508747d0b57156a5569870257b9215c13c12a1",
+    "dsh-client-ui-layout/src/client/columns.ts": "d404f12449ff01834c6a857e02397ff32f9d44ae10e2f20295552b3cc5d9ac86",
+    "dsh-client-ui-layout/src/client/DocumentTitle.tsx": "b2bef9a37e736e49ff4dab129fcd46b47aa6cf63c930ebf68d7e4ab2300bee53",
+    "dsh-client-ui-layout/src/client/index.ts": "d4032827a821e0e1fc03f62a4e8f38af7eb0a622304708aad58ac3195ef1baee",
+    "dsh-client-ui-layout/src/client/service.ts": "2b70b115e7cc04eb29cb8d95cec706b4e3fd39af96418bdfe1cc03359b4c81c4",
+    "dsh-client-ui-layout/src/client/shortcut-locales.ts": "5f151fba129e4cb5d50dd8ea59502fc6011df03b9b735a356986fd9211c28608",
+    "dsh-client-ui-layout/src/client/stores.ts": "d257213d366253390e4a02cdc5f1deb775584b2b8ea0ab6f561534d4212140d0",
+    "dsh-client-ui-layout/src/client/theme-presenter.ts": "26b5c5b838089c9af18b683e604861ddb1364ae7195c8b6c02298f6f5f7ae752",
+    "dsh-client-ui-layout/src/index.ts": "579c166c646d432c5af50832528acba79af0d2917bd67051f73ef3b80dd49637",
+    "dsh-client-ui-settings/lib/client.js": "ebf76f56c79225a3bf484345305ee042f89ed13edd73cc76f8b16766628a17e6",
+    "dsh-client-ui-settings/lib/index.js": "9c2408bebe9024bdd6dfef91e192753851da3105b913b704132e309e90144c8b",
+    "dsh-client-ui-settings/src/client/config-form-types.ts": "68384732dca9f586dffe0d3fa9b4e7b448ff23ca36f051840312f1e73fc6f75c",
+    "dsh-client-ui-settings/src/client/config-form.ts": "2b5ef40f2bb06c1af50152d494aaf72c10b7127d563d86e7726b12342e3f8f5b",
+    "dsh-client-ui-settings/src/client/contract/slots.ts": "81cb6bc912379ffc71dfd46160c8bb41f5c0bc474a0878bf4434939d58820b28",
+    "dsh-client-ui-settings/src/client/developer-tools.ts": "ce38ff52a9c22a53f7e021d39d148ff1d477b5de61203a0c2442738623311b43",
+    "dsh-client-ui-settings/src/client/index.ts": "3cdf42fae8683bf6fbbedcb16681716dd7d60fab04e7313c4beafe58cb4d2a68",
+    "dsh-client-ui-settings/src/client/schema.ts": "dabe5d1e34375ca310fd09b666cda9c3ac5b6f61b38ffcc96eff9aef3dda1542",
+    "dsh-client-ui-settings/src/client/settings-mirror.ts": "520fe2ac60c4cf9fcef7e64cf91c4b84999b9dec49117cdd5a7e575ef6725af0",
+    "dsh-client-ui-settings/src/developer-tools-settings.ts": "ed8af896b0b0fe4be432842d8b837b43d6e7a14e0c3f5030d54e274c3149ff78",
+    "dsh-client-ui-settings/src/index.ts": "90887278a158d856584a71c889f743c327446c37bc2563d422af0e4cb3001b62",
+    "dsh-client-ui-theme/lib/client.js": "240054c87e227009dc508fb41ef2c582ada3623e36a57b89f26d551e42ae095e",
+    "dsh-client-ui-theme/lib/index.js": "1adf59906ab10e91765d96f3e42268b0b7669f921c4baf4021a3057894cf3000",
+    "dsh-client-ui-theme/lib/styles/brand-font.css": "d0733ee69620e686561800ac788e54fc0bb9e02af5294c8b6f74c109132210cf",
+    "dsh-client-ui-theme/src/boot-theme.ts": "871b90625fd3ba8a99ae61406243ed17381aa919f935c812e926eafb026bf8df",
+    "dsh-client-ui-theme/src/client/AppearanceRow.module.css": "64687bc656ae3cbdb1bbb8696bd6270d95b4332810d2f45e3b1d2bf4e90d8e1b",
+    "dsh-client-ui-theme/src/client/AppearanceRow.tsx": "88778d6678654a337ade450289ada6e51aa5bcd19f4e8f5e9b135f7f4da3585e",
+    "dsh-client-ui-theme/src/client/FontFamilyRow.module.css": "afa1ab72b332287fd7deba6619b2a27029cc47cca63be49b889ee1825a4802ec",
+    "dsh-client-ui-theme/src/client/FontFamilyRow.tsx": "5c306c823a249be08c7b2d1f160c042baad4d378e964367862e7587ccd9c3c65",
+    "dsh-client-ui-theme/src/client/FontSettingsGroup.module.css": "97169df928efb6f6f04fac215e894fcde573d8d5034ed7552cd345f4b4220269",
+    "dsh-client-ui-theme/src/client/FontSettingsGroup.tsx": "06b31ad6bf49ef7c82ecffab8bce50738bf65f5bc64abcd1209fef7b9793f718",
+    "dsh-client-ui-theme/src/client/FontSizeRow.module.css": "21bb4c638759bfccd77c50ea7921ce8da2b57a29429af6e557e742422998c11b",
+    "dsh-client-ui-theme/src/client/FontSizeRow.tsx": "b7314b29fe73a09cac092144ad0d561de28cea3776ea208f23f83faab05b5a3b",
+    "dsh-client-ui-theme/src/client/icon-sprite.ts": "6611f70b0a892bcd6268b260fa61e00dc460f4f50910d0afa0119e0fa68e377c",
+    "dsh-client-ui-theme/src/client/index.ts": "530dcdc40e614ffb9a72986f9d0004f85f6a212794519d972201714b21a52bd4",
+    "dsh-client-ui-theme/src/client/locales.ts": "879d89d63a7f06982e8bd67a467d7dc3598783d1fca05f3dc1cf544aa049a30a",
+    "dsh-client-ui-theme/src/client/settings-store.ts": "921e8601d3aa1abdd0bac7d17371f39641fdc10ff66e56466eff4a80dfdc3d63",
+    "dsh-client-ui-theme/src/client/styles.ts": "6ea7b87e00e8071cd26f3de6ded25418285139830e0b9effd8d755d9edeff3b1",
+    "dsh-client-ui-theme/src/index.ts": "72063de384daf1797d1c48c3077d6cac1b76239944220d6cab706ece2b5648be",
+    "dsh-client-ui-theme/src/styles/base.css": "803926ce39f5ea48b652021d06b6ca65c4acc7be2c5c4e19bd904ab1dabf0b67",
+    "dsh-client-ui-theme/src/styles/brand-font.css": "d0733ee69620e686561800ac788e54fc0bb9e02af5294c8b6f74c109132210cf",
+    "dsh-client-ui-theme/src/styles/corner-shape.css": "d94f82e1332b6d37e8345aafe1b6b4129faed65891edd3861c00b88940ec4d3f",
+    "dsh-client-ui-theme/src/styles/design-platform.css": "3234f318769ea5065013793d58d98b235948486789d69ea16e850bd3713babcc",
+    "dsh-client-ui-theme/src/styles/focus.css": "f7398e7730415592ab1e81cec36f8c5e23065becd06c050f0129a6fa44d247e8",
+    "dsh-client-ui-theme/src/styles/gradient-shadow-text.css": "b6e1e8387edbfa60ec03bb29aad7c01245c0adbd22229d5a6f2916caa7e7b427",
+    "dsh-client-ui-theme/src/styles/onboarding.css": "9b3a0541c9639e73aa52f001d9b2e8056d3e9ffb55ea69c5ba95989706c92ddb",
+    "dsh-client-ui-theme/src/styles/scrollbar.css": "d83797aa96625e8ec77412bfc5649469cd5834d3cb0f7f6a1f3db8a59e1f4530",
+    "dsh-client-ui-theme/src/styles/shiki.css": "14f2b00083b035d8f92e26243a669d1b04a8d564c20d91856b20706cc79b8828",
+    "dsh-client-ui-theme/src/theme-settings.ts": "f767181d6eed53034cee90c92a2a63f4b4b0875a1383edc9296cb78e184dd633",
+    "dsh-desktop-host/lib/cli.js": "ae3ca48751bead01d968c197420082a327f4e9f734ceb08c2e5bc2a9f2f037c1",
+    "dsh-desktop-host/lib/index.js": "a0615d7ff792eda4dbd576dd4d0996ee150dd875d9dead8d72f1e9f1cd02fdb0",
+    "dsh-hmr/lib/index.js": "d4990a34a9874f94fa1e045563e016526e4fefe5a72a4945532043188a65dfde",
+    "dsh-hmr/src/error.ts": "e46d9c5eba95540d768f79f4fd2bc4a57a5ad88856f55fa7805437aa6e4fe822",
+    "dsh-hmr/src/index.ts": "c33b89cb193eb904c6213c3d8bc6ee81c9f2990cbb093f578ef5f474b467644c",
+    "dsh-hmr/src/module-files.ts": "76fb315ca9b374d476246a0d805c64bf24ecc4c4892d6cfc040c7a647e42c9ab",
+    "dsh-hmr/src/package-manifest.ts": "df39781b80bb5c53ff3acfee8e054f3dd7c765d83d8340077268913a427e89fb",
+    "dsh-hmr/src/watch-config.ts": "8c845e23a3752926dcc4bcd6e5f87469ae647daee400f7889786c58cc82f0a13",
+    "dsh-host-webserver/lib/index.js": "81a85ab619d8977e090e23124fd4e0e135c944c99b8b199eadea615532f2b2e3",
+    "dsh-host-webserver/src/index.ts": "84bc7eeb1777f6a759ed880d81f04d15270ab533eb3206c32218a7d81c94cf2d",
+    "dsh-host-webserver/src/injections.ts": "9a9687608fe7b5cbf8d2d13b081db283251c10efadbcdde75485342807c47b93",
+    "dsh-plugin-manager/lib/index.js": "33cbad2bdce9679a9f4fbebe072db87ecbb162e0ceb93237f6a627de07d3ab74",
+    "dsh-plugin-manager/lib/typert.host.js": "7e10ba8c4320185f638e80b4c152159d9e99ab43567ade3a77e2514788ffac30",
+    "dsh-plugin-manager/lib/typert.remote-client.js": "6c26d24addac16bf3259de35c1150cb3ec465b785c5cc23c9609ef93304d77bc",
+    "dsh-plugin-manager/lib/types/build-approval.js": "5ffe2262501c630063e4b6d364172af7ed0c3264b753a47795b23dd7b76be963",
+    "dsh-plugin-manager/lib/types/bundle-detail.js": "3d175a7bd42608e29d681d829b85ec288feb64d1a8fb49cb959d3b12dc5215dc",
+    "dsh-plugin-manager/lib/types/diagnostic.js": "53b3636fc7aadd46fc1faeb7c01531150cda82d66dcafadacdc2c12ca1d1e477",
+    "dsh-plugin-manager/lib/types/failure.js": "55d33bddce5a545f821902bbefa6a58053715227f2922d8d7451b6c5b7ab44a4",
+    "dsh-plugin-manager/lib/types/git-transport.js": "280e1137d10eaa64385c31ccaa0515da1faa86fd6c3e14670643dea7dea95e21",
+    "dsh-plugin-manager/lib/types/github-connection.js": "b998f95e854e948c78c61546ff51b9c3af3cfb1c0faab78d2f15a55d5a7460cc",
+    "dsh-plugin-manager/lib/types/index.js": "b6b01310227c09567d171aceabd15423ec9da070db0954023e20947071df1181",
+    "dsh-plugin-manager/lib/types/install-failure.js": "c9436f33805b361650ac3cb221b85eb3969028f37aa6e85e1627d38d4aa7089b",
+    "dsh-plugin-manager/lib/types/install-spec.js": "9f56a95f0f289fa45dd2178ace8e0a1ee7a46c222714bf5636652c61ffe098bd",
+    "dsh-plugin-manager/lib/types/official-install-target.js": "2356f3c2b0182260de9351d83fc3bb6a982ea82c1d049c27408e24a009155fd2",
+    "dsh-plugin-manager/lib/types/operations.js": "323d44253a48103e889360204f4a37cc03846c3a6a9b56057fc2d11b2986b545",
+    "dsh-plugin-manager/lib/types/patch.js": "8ef0de60d03c8cbfc132b8560118e1cb817345381f072c9cad215f2654702626",
+    "dsh-plugin-manager/lib/types/registry.js": "9b8e2a742c989c4741dc4e5a2ba25a00b305d71b5eea90213d24a38ebb53ae5d",
+    "dsh-plugin-manager/lib/types/run-tree.js": "3e65f458bd298dd2d3a8e3b48b30d771bb8e60a097bc2e6e924dad647f953e4b",
+    "dsh-plugin-manager/lib/types/tools.js": "7bd2398447d97b4c1128ca387bd1b51c1a587e1a8837af510f81b752baca3159",
+    "dsh-plugin-manager/lib/types/types.js": "01ae2a5b120382f9a648ced7ee8507493a134f216d100fc61600c6c9738235d2",
+    "dsh-plugin-manager/lib/types/versions.js": "2aadf5119e3095e097fd22629a90de012b7a3ea97a355c00c791ae1a96613b54",
+    "dsh-plugin-manager/src/build-approval.ts": "4365c31aad4f31495daa88ec1de9741cd9019fcab5bea39235d56fd086a7a35b",
+    "dsh-plugin-manager/src/bundle-detail.ts": "6e3cbb4441fbd8786878b567a071fc58d9affcc9679707eddc8924640102c58d",
+    "dsh-plugin-manager/src/diagnostic.ts": "0f71c3af59d90bd16e6b1e23ef1a718b3480adefe2a18fb8803303cf89980429",
+    "dsh-plugin-manager/src/failure.ts": "be844c9f33d599510f47c6e40bff6f8fe01bd9aab8a89c12da381f5d5775f32a",
+    "dsh-plugin-manager/src/git-transport.ts": "5cef5a076283395ae771f5cf5d651c952e40428b3d8e74f7043c44d358937f62",
+    "dsh-plugin-manager/src/github-connection.ts": "0572e51550c47d0653aac56dc23cd3cb0967ce69737e279fb2520725fce0cbc6",
+    "dsh-plugin-manager/src/index.ts": "102b58878f76ccdfaaf762f1cdf5091bf0b21000147f11f83c5e6db7edecdd33",
+    "dsh-plugin-manager/src/install-failure.ts": "f1c20b0876183003b54f0e3ad71f6c0007f0fae3edccbb8189eaf48f782bc189",
+    "dsh-plugin-manager/src/install-spec.ts": "20754f87be65a0af2c5cfbd758e8deb9220a57994d0c496e1469ad869e4ef3a2",
+    "dsh-plugin-manager/src/official-install-target.ts": "d47c42c4b6b4370173177ff5da9175a1e0c8712693628c9aa5af2cf9d040873b",
+    "dsh-plugin-manager/src/operations.ts": "a1206c627d45a409b8144171645a727654244e5338215e7e999a6ef3c4bc2422",
+    "dsh-plugin-manager/src/patch.ts": "4f9c6a2c0245bbc892a5b51ddf0c51c87b5f9837e5c82746060421c4f569001a",
+    "dsh-plugin-manager/src/registry.ts": "0a653419b34607bffc5b758549abad6c030077568417a9169ba7ccfadb03a7c9",
+    "dsh-plugin-manager/src/run-tree.ts": "d3da95db5f30882ed1a7dfb499de7b35cb9fd71eb137fc2384ebc2a5d18c38cd",
+    "dsh-plugin-manager/src/tools.ts": "e391227945a2a7e38b334931634d9e78fc2e210c2291ceaa61fc27e9eee52150",
+    "dsh-plugin-manager/src/types.ts": "1b0dfafa2c4a6fde736eec45e3a484401526b1eed2f5c514e544725dc7abf68b",
+    "dsh-plugin-manager/src/versions.ts": "ffde36514263fcadd370e9e2d783143f7dc5101752703f19d81187511a1360d5",
+    "dsh-web-fetch-http/lib/index.js": "cdc3113ead633e628ecddf806d4bba9a1173692238558cd34e5bc944a8439575",
+    "dsh-web-fetch-http/src/index.ts": "eeef35fabf4230e20e14813f0c5e6e41005d2e3d1e7c48137d78fbf5fdf616e2",
+    "dsh-web-fetch-http/src/policy.ts": "e1ccb7a0b5a4ef2aa06779713b710e943c2f2055a1ed216b39824ba31b3bd749",
+    "dsh-web-fetch-http/src/provider.ts": "39e9fd6cbe09c00adf55bb0296b6df37a4aaae4a9302b0b59188718da849739d",
+    "dsh-web-frontend/src/main.ts": "fde2d8134e55b2f463c19453e255bb64fda2e46380ff405b6a6d27f1398e208c",
+    "dsh-web-frontend/src/node-module-stub.ts": "cf0eac2a050ca8392fab190a648f5b0c359a3b2aa5b819ec26e901900c4a532e",
+    "dsh-web-frontend/src/preview.ts": "6fb2d673b3e66b280d3e6f3d678e65545ccce02fd2672a5acdf8e4f3c3543c31"
+  },
+  "frontend": [
+    {
+      "path": "assets/index-Ciz7DZxv.js",
+      "sha256": "65411dabad4de33466b12643cf30376d3d41ea1b7ce10ce329e97c89992d308b"
+    },
+    {
+      "path": "assets/index-CSAdOBx6.css",
+      "sha256": "d487cca8d8a97f1e0cc5eca02343528c873e544eb7ec3a5b323a0f035553551d"
+    },
+    {
+      "path": "assets/langs/asciidoc-CSVQ5wI8.js",
+      "sha256": "ccbe3ab4515748773c185140855a976f2f3723a4e482f8423c36cf9ee6954b12"
+    },
+    {
+      "path": "assets/langs/bat-CickPsom.js",
+      "sha256": "443aa1c3678e319e553f3ae7aef4ef7e6f068e2c83172ced17247d5ba850d6a3"
+    },
+    {
+      "path": "assets/langs/bibtex-CHM0blh-.js",
+      "sha256": "4af4d61dd9d7297f65b361204af72d53e91fa70a4ede5e85bcaf40b4a63cd4a2"
+    },
+    {
+      "path": "assets/langs/c-BIGW1oBm.js",
+      "sha256": "9c06263922b97a0e5890b832e23d44f3c0da54430ac6f971aa0ede8f4c2b8b66"
+    },
+    {
+      "path": "assets/langs/clojure-P80f7IUj.js",
+      "sha256": "e70b326f33d37ddb29dd71abcc72321f1b0d900888ef05db9d7821fdf60eab22"
+    },
+    {
+      "path": "assets/langs/cmake-D1j8_8rp.js",
+      "sha256": "f87d0ba1478aa4f5eb35b22e1276f0b330f30030b2c2e33cc7400a7b14f96eb2"
+    },
+    {
+      "path": "assets/langs/cpp-DddhVWhK.js",
+      "sha256": "532fe55f0cf99df5f27e5396453ffae2d2afa7da82cdb19abaf245004c67da1b"
+    },
+    {
+      "path": "assets/langs/csharp-DSvCPggb.js",
+      "sha256": "8443ef70cc6fec2de601c15c548ab1890e9bbc71a21ba9c216de77481c3cb6d6"
+    },
+    {
+      "path": "assets/langs/css-CLj8gQPS.js",
+      "sha256": "69ee0204c2c40a92b8368049da700f0d08d40f5274809cfb624fd09e73eb32ee"
+    },
+    {
+      "path": "assets/langs/csv-fuZLfV_i.js",
+      "sha256": "dc5872798e0825621bc48f5907e872a0fb34bd3bb2c7a5fd3c6841670675f830"
+    },
+    {
+      "path": "assets/langs/dart-bE4Kk8sk.js",
+      "sha256": "8d6d70a18e68e8c4ef0aecf78ed03f9768342b9953dd0e9f8963b070152b1ab5"
+    },
+    {
+      "path": "assets/langs/diff-D97Zzqfu.js",
+      "sha256": "710e6506726fe0befb51b8e40fc9aa12cf7fa733ec8f24019359276c4ea653dc"
+    },
+    {
+      "path": "assets/langs/dotenv-Da5cRb03.js",
+      "sha256": "c7dc2e241e78b22b2a8015afb7c759b019616267ace3ab7660b3a8aa2fe207d7"
+    },
+    {
+      "path": "assets/langs/elixir-CvYZzuDY.js",
+      "sha256": "be08af7448a3bc9de8e6d71e8fc351a09a5d5ba77784a8c4012199a9e3f5f5fe"
+    },
+    {
+      "path": "assets/langs/erlang-DsQrWhSR.js",
+      "sha256": "87ef69877dda1297912b0a7a12ee0f3f00de0f675bb6214b0f1adf58629b75fa"
+    },
+    {
+      "path": "assets/langs/fish-BvzEVeQv.js",
+      "sha256": "f7881c9158118435c2f1a6d3859ecd84ad7539c845584fd110ab844c69e7972b"
+    },
+    {
+      "path": "assets/langs/fsharp-CXgrBDvD.js",
+      "sha256": "7cda55ae2e03fd929e8d18dbde6c9dfbe48d91f02e4c65bbb88e21ef3e38653a"
+    },
+    {
+      "path": "assets/langs/go-C27-OAKa.js",
+      "sha256": "a6c3f73f1abb778ef3f5e489db1942542dc88ddac5b111ff55813fa1655dd23c"
+    },
+    {
+      "path": "assets/langs/graphql-DFkUqiqq.js",
+      "sha256": "fca0dd51a16d52c6f43f5bc6db63cc8c21d23a9c5c3fc603179636a1a50b26b6"
+    },
+    {
+      "path": "assets/langs/groovy-gcz8RCvz.js",
+      "sha256": "25aafe383369a4f78a33abdb518404d8836773f3dfb0f199e7d5104acea74832"
+    },
+    {
+      "path": "assets/langs/haskell-Df6bDoY_.js",
+      "sha256": "731f9a3ba301c738fbbb6278b596171b0195cb69bd42febdf6edc6da10f87faf"
+    },
+    {
+      "path": "assets/langs/hcl-BWvSN4gD.js",
+      "sha256": "2f141d770bcd86b2e056b76b6a65b74c534454f371490d3bdff2dec63ceb9fd8"
+    },
+    {
+      "path": "assets/langs/html-derivative-DOyKdj44.js",
+      "sha256": "fa06bb6afb8b726edde9412e7aee065c560fe4afd21fcac4ac9992b783dd8ddb"
+    },
+    {
+      "path": "assets/langs/html-fwsONPVS.js",
+      "sha256": "98fab9ca36666a6cd0163a9c54349d9d05b891912056028d6fd1cf0f012c3cdf"
+    },
+    {
+      "path": "assets/langs/http-BbPA7N5Y.js",
+      "sha256": "2a8cc57fa0bee98cd0c04334d29d0a8b2306adda175dcd7cd12ad44e65f1d2c7"
+    },
+    {
+      "path": "assets/langs/ini-BEwlwnbL.js",
+      "sha256": "d72bde3de42bb1ef3268bd65afedecf54747c208ac24335f7c6b4456924091c1"
+    },
+    {
+      "path": "assets/langs/java-CylS5w8V.js",
+      "sha256": "934a0e63cf4cefb991100f15c42fdc60aaee3c7036a7ba6cb10ce5a6322a7ae9"
+    },
+    {
+      "path": "assets/langs/javascript-DI5JR1nB.js",
+      "sha256": "b0952ac6a3182b0c45b005da5d76a764890d6da3df2fe61affe471a59744a169"
+    },
+    {
+      "path": "assets/langs/julia-BfSmLjIk.js",
+      "sha256": "6523a4247b0a4a5c1d933134baa96cc12c9685a1b06237f0fce5ab6ed2059730"
+    },
+    {
+      "path": "assets/langs/kotlin-BdnUsdx6.js",
+      "sha256": "99d81f485d9366a1f3f8c84b0fc5cee69b0d28d6c8f7f1e8dac29e554e80d24f"
+    },
+    {
+      "path": "assets/langs/latex-B2nUCzCX.js",
+      "sha256": "265d43c3cae080cc97ac1f40a569aca48758cc680aad6a9f940dbdb584d55fc1"
+    },
+    {
+      "path": "assets/langs/less-B1dDrJ26.js",
+      "sha256": "50c4bace8838379b74e0a22dab369c3cb81b57ba1b5b17ea5af8668f8290e8bf"
+    },
+    {
+      "path": "assets/langs/log-2UxHyX5q.js",
+      "sha256": "7b2292970ede37be20c120a51d12bcbff43e82278aef1626816d71c344a07e27"
+    },
+    {
+      "path": "assets/langs/lua-BaeVxFsk.js",
+      "sha256": "b218901041a92a152f51a7f3f74f26120e931e258abb1c73bcee551721015f67"
+    },
+    {
+      "path": "assets/langs/make-CHLpvVh8.js",
+      "sha256": "9ef9765da0e58e256d97f4f2da8197a72ad4d84e8217b7160728d646c7e5e236"
+    },
+    {
+      "path": "assets/langs/markdown-Cvjx9yec.js",
+      "sha256": "d9a83df9f57287a1f3594d5231480ea90a14adf7a8550c7a57930c3cf5b3f47d"
+    },
+    {
+      "path": "assets/langs/mdx-Cmh6b_Ma.js",
+      "sha256": "8b88c45af52bcc95513e479bfce5b068d91f60a811acf8bb614bbb071d0e1151"
+    },
+    {
+      "path": "assets/langs/nix-CwoSXNpI.js",
+      "sha256": "1af30178686ebb1c86d28d0511450379ac22d55fe0c0a72d5fa323915128afce"
+    },
+    {
+      "path": "assets/langs/perl-DsWkoyyU.js",
+      "sha256": "170909d86f068983ff341d2effa52fdf73e870231a2527550c8b3b996faa3c82"
+    },
+    {
+      "path": "assets/langs/php-BcJWnZHR.js",
+      "sha256": "1a1cb9a8bf0d8043df90a6a88a7785205343fdeefa3a76df07f5912d52574d77"
+    },
+    {
+      "path": "assets/langs/powershell-BmBUJMz7.js",
+      "sha256": "8c4b6d7c57d7624ac4fcb6882377a78db37b617fc3974831961fe837c364f52c"
+    },
+    {
+      "path": "assets/langs/proto-C7zT0LnQ.js",
+      "sha256": "fc5a20a7755c13ecedd65173c09d76e4694d4db44771318d89872607e2559659"
+    },
+    {
+      "path": "assets/langs/python-B6aJPvgy.js",
+      "sha256": "1c6725168b498ade965cf0d8723c600fc9bf0de74988b6191106b304b571aaae"
+    },
+    {
+      "path": "assets/langs/r-Cf5RLm7j.js",
+      "sha256": "8b6463b604a4c77d19e14aef404c920e66f2f04585e258280f543e93ce52f3bd"
+    },
+    {
+      "path": "assets/langs/rst-CtdShwKQ.js",
+      "sha256": "61345ce0161431dbb22acbc798c160ab2f9f2d01dfbe914fc86ef20f3907b646"
+    },
+    {
+      "path": "assets/langs/ruby-DllPV2XI.js",
+      "sha256": "c110b7a41534ca0465f36587d29aff292d42930a324ce2c916dad569a88f372a"
+    },
+    {
+      "path": "assets/langs/rust-B1yitclQ.js",
+      "sha256": "c02d27696b07c37fa2cac9de826a967a30401a33959cd891ebbf11d5bf245ce3"
+    },
+    {
+      "path": "assets/langs/scala-CqE71os6.js",
+      "sha256": "5068f9ad81fc447782644ebe267a492032aee9580cfff6c96fb44984f71055ae"
+    },
+    {
+      "path": "assets/langs/scss-D5BDwBP9.js",
+      "sha256": "d873165bb797f0547966aa681ade9af96c06ec17c2b0c12708303d9ace461753"
+    },
+    {
+      "path": "assets/langs/sql-CRqJ_cUM.js",
+      "sha256": "60e00dca0f03a580d3717adbb9c730772e750909dc8c78408051091278eda6c0"
+    },
+    {
+      "path": "assets/langs/svelte-ZPgsG5h9.js",
+      "sha256": "77c50c994ab8ed4ad86dddb730607139c29c5f5842cb1d8958c72a93a2f3ba70"
+    },
+    {
+      "path": "assets/langs/swift-C2oV4EkX.js",
+      "sha256": "f77b5e491884859198e703e3e981a46e218c05a5b82ec33984c05ec851a8d3b3"
+    },
+    {
+      "path": "assets/langs/system-verilog-0hqHdDBg.js",
+      "sha256": "c9b9df256a28ddc9d5b60dcd0bd43137f3b3cdeb8ca472a4e8921f42232897b4"
+    },
+    {
+      "path": "assets/langs/toml-vGWfd6FD.js",
+      "sha256": "aeb916b96e9eb064aa87c8f765abfded0ab0d53aefa3aa9b90cc1af4d1ad75d2"
+    },
+    {
+      "path": "assets/langs/vb-Cu-pLBUe.js",
+      "sha256": "f5806bce4864a69a019a73599bf174bbdb32539ec19e8d6dc3ac0254262b8410"
+    },
+    {
+      "path": "assets/langs/verilog-nZwndyjY.js",
+      "sha256": "9f43d6af8cbbd2b38473fb28ca9f59043129433e021f2d9c308c85bf11333900"
+    },
+    {
+      "path": "assets/langs/vue-CnLRC5W9.js",
+      "sha256": "db9ef1340b99f48e292104279e6e911fea4218af06e3cea08742555dc34c5c0c"
+    },
+    {
+      "path": "assets/langs/xml-sdJ4AIDG.js",
+      "sha256": "d41d94621a62727ad56943d2d7e04e820c2642c3a9c246eb10e7d6e6e89d1fed"
+    },
+    {
+      "path": "assets/langs/yaml-Buea-lGh.js",
+      "sha256": "8aad9cddbe3602b06b194e66d021aa63d715df01cf94e8ffcac810e48f0529e3"
+    },
+    {
+      "path": "assets/vendor-BUMdD3V7.js",
+      "sha256": "7675048a90d0419365a342c4eb81713aa8582b82a76b08ba2a8fc27160575265"
+    },
+    {
+      "path": "assets/vendor-DV2921Zo.css",
+      "sha256": "4cea59483551208ce61ff27251da83d5f7a0893ef34cfe4b808d61be6e13ebc7"
+    }
+  ],
+  "fingerprint": "836b0775dc659acfb87c39723580e09cd5e00515ad0e8ee6814fe576101ee55d"
+}

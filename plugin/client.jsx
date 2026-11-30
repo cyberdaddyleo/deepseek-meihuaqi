@@ -35,7 +35,7 @@ export function apply(ctx) {
     return state;
   }
   async function call(endpoint, payload) {
-    const response = await fetch('/api/cyberdaddy', {method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint,payload}),signal:AbortSignal.timeout(endpoint === 'add-preset' ? 90000 : 10000)});
+    const response = await fetch('/api/cyberdaddy', {method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint,payload}),signal:AbortSignal.timeout(endpoint.startsWith('auto-') ? 120000 : endpoint === 'add-preset' ? 90000 : 10000)});
     const result = await response.json();
     if (!result.ok) throw new Error(result.error.message);
     return result.value;
@@ -48,6 +48,8 @@ export function apply(ctx) {
     reset: () => sync.mutate('reset', null),
     addPreset: (payload) => sync.mutate('add-preset', payload),
     removePreset: (payload) => sync.mutate('remove-preset', payload),
+    autoStatus: () => call('auto-status'),
+    setAutoEnabled: (enabled) => call(enabled ? 'auto-enable' : 'auto-disable'),
     onChange(fn) { listeners.add(fn); return () => listeners.delete(fn); },
   };
   function Section() {

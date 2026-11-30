@@ -35,6 +35,56 @@
   outline: 2px solid #599ad8;
   outline-offset: 3px;
 }
+.cb-auto {
+  border-top: 1px solid #dfe9f3;
+  margin-top: 16px;
+  padding-top: 14px;
+  min-width: 0;
+}
+.cb-auto-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  font-size: 12px;
+}
+.cb-auto-heading button {
+  width: 32px;
+  height: 19px;
+  flex: 0 0 auto;
+  border: 1px solid #bdcddd;
+  border-radius: 20px;
+  background: #dce6ef;
+  padding: 2px;
+}
+.cb-auto-heading button > span {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px #30587933;
+}
+.cb-auto-heading button[aria-checked="true"] {
+  background: #3f78b2;
+  border-color: #3f78b2;
+}
+.cb-auto-heading button[aria-checked="true"] > span { transform: translateX(13px); }
+.cb-auto-status {
+  color: #58758d;
+  font-size: 11px;
+}
+.cb-auto[data-status="ready"] .cb-auto-status { color: #38715b; }
+.cb-auto[data-status="blocked"] .cb-auto-status,
+.cb-auto[data-status="error"] .cb-auto-status { color: #9a5c36; }
+.cb-auto-detail,
+.cb-auto-error {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: #6a8094;
+  overflow-wrap: anywhere;
+}
+.cb-auto-error { color: #aa4c4c; }
 .cb-header {
   position: relative;
   padding-bottom: 24px;
